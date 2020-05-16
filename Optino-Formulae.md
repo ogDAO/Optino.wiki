@@ -7,24 +7,33 @@ Complication of using 256 bit unsigned integer mathematics
 
 <hr />
 
-### Vanilla And Capped Call
+### Option Payoff Formulae
+
+#### Vanilla Call
 
 ```
 callPayoff = max(spot - strike, 0)
-cappedCallPayoff = max(min(spot, cap) - strike, 0)
-cappedCallPayoff = max(spot - strike, 0) - max(spot - cap, 0)
 ```
 
-<br />
+#### Capped Call
 
-### Vanilla And Floored Put
+```
+cappedCallPayoff = max(min(spot, cap) - strike, 0)
+                 = max(spot - strike, 0) - max(spot - cap, 0)
+```
+
+### Vanilla Floored Put
 
 ```
 putPayoff = max(strike - spot, 0)
-flooredPutPayoff = max(strike - max(spot, floor), 0)
-flooredPutPayoff = max(strike - spot, 0) - max(floor - spot, 0)
 ```
 
+### Floored Put
+
+```
+flooredPutPayoff = max(strike - max(spot, floor), 0)
+                 = max(strike - spot, 0) - max(floor - spot, 0)
+```
 
 <br />
 

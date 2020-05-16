@@ -3,17 +3,15 @@
 WIP
 
 
-List out OptinoFactory functions
-- Admin
-- Read
-- Write
 
-List out OptinoToken (CoverToken = OptinoToken with isCover true) functions
-- Admim
-- ERC20
-- Read
-- Write
-
-PriceFeed formats
-
-Unsigned integer mathematics
+<dl>
+  <dt>baseToken</dt>
+  <dd>Also known as token0</dd>
+  <dd>Also known as token0</dd>
+  <dt>pair</dt>
+  <dd>Also known as token0</dd>
+  <dd>Also known as token0</dd>
+  <dt>quoteToken</dt>
+  <dd>Also known as token1</dd>
+  <dd>This is another definition of the second term.</dd>
+</dl>

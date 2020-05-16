@@ -5,7 +5,7 @@ Following are some of the terms use in this Optino project.
   <dd>See **token0**</dd>
 
   <dt>bound</dt>
-  <dd>The **cap** for capped call options, or the **floor** for floored put options</dd>
+  <dd>The cap for a <i>capped call</i> option, or the floor for a <i>floored put</i> option</dd>
 
   <dt>capped call</dt>
   <dd>A call option with a limit to the maximum possible profit to the holder</dd>
@@ -13,21 +13,24 @@ Following are some of the terms use in this Optino project.
   <dt>floored put</dt>
   <dd>A put option with a limit to the maximum possible profit to the holder</dd>
 
+  <dt>pair</dt>
+  <dd>An ERC20/ERC20 token pair, e.g. WETH/USDx</dd>
+
   <dt>quoteToken</dt>
   <dd>See **token1**</dd>
 
   <dt>token0</dt>
-  <dd>Also known as the **baseToken**. e.g. WETH in WETH/USDx</dd>
+  <dd>Also known as the <i>baseToken<i>, e.g. WETH in WETH/USDx</dd>
 
   <dt>token1</dt>
-  <dd>Also known as the **quoteToken**. e.g. USDx in WETH/USDx</dd>
+  <dd>Also known as the <i>quoteToken</i>, e.g. USDx in WETH/USDx</dd>
 
   <dt>tokens</dt>
-  <dd>The amount of tokens</dd>
+  <dd>The number of tokens</dd>
 
   <dt>vanilla call</dt>
   <dd>A <a href="https://en.wikipedia.org/wiki/Call_option">call option</a></dd>
 
   <dt>vanilla put</dt>
-  <dd>A [put option](https://en.wikipedia.org/wiki/Put_option)</dd>
+  <dd>A <a href="https://en.wikipedia.org/wiki/Put_option">put option</a></dd>
 </dl>

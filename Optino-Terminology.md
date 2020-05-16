@@ -26,7 +26,7 @@ Following are some of the terms use in this Optino project.
   <dd>The amount of tokens</dd>
 
   <dt>vanilla call</dt>
-  <dd>A [call option](https://en.wikipedia.org/wiki/Call_option)</dd>
+  <dd>A <a href="https://en.wikipedia.org/wiki/Call_option">call option</a></dd>
 
   <dt>vanilla put</dt>
   <dd>A [put option](https://en.wikipedia.org/wiki/Put_option)</dd>

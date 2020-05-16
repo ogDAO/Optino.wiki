@@ -2,11 +2,29 @@ Formulae for the calculation of the payoff and collateral
 
 <br />
 
----
+<hr />
 
-## Option Payoff Formulae
+## Table Of Contents
 
-### Vanilla Call
+* [Option Payoff Formulae](#option-payoff-formulae)
+  * [Vanilla Call Payoff](#vanilla-call-payoff)
+  * [Capped Call Payoff](#capped-call-payoff)
+  * [Vanilla Put Payoff](#vanilla-put-payoff)
+  * [Floored Put Payoff](#floored-put-payoff)
+* [Solidity Implementation](#solidity-implementation)
+* [Algorithms](#algorithms)
+  * [Call Collateral](#call-collateral)
+  * [Put Collateral](#put-collateral)
+  * [Call Payoff](#call-payoff)
+  * [Put Payoff](#put-payoff)
+
+<br />
+
+<hr />
+
+## Optino Payoff Formulae
+
+### Vanilla Call Payoff
 
 ```
 callPayoff = max(spot - strike, 0)
@@ -14,7 +32,7 @@ callPayoff = max(spot - strike, 0)
 
 <br />
 
-### Capped Call
+### Capped Call Payoff
 
 ```
 cappedCallPayoff = max(min(spot, cap) - strike, 0)
@@ -23,7 +41,7 @@ cappedCallPayoff = max(min(spot, cap) - strike, 0)
 
 <br />
 
-### Vanilla Floored Put
+### Vanilla Put Payoff
 
 ```
 putPayoff = max(strike - spot, 0)
@@ -31,7 +49,7 @@ putPayoff = max(strike - spot, 0)
 
 <br />
 
-### Floored Put
+### Floored Put Payoff
 
 ```
 flooredPutPayoff = max(strike - max(spot, floor), 0)
@@ -125,6 +143,8 @@ Decimal places used:
 * `decimals1` - for token1 (or quoteToken), e.g. USDx in WETH/USDx
 * `rateDecimals` for the rate feed
 
+<br />
+
 ### Call Collateral
 
 * `strike` must be > 0
@@ -170,5 +190,20 @@ if (spot > 0 && spot > strike) {
   } else {
     callPayoff = [(spot - strike) / spot] x [tokens / (10^optinoDecimals)] x (10^decimals0)
   }
+}
+```
+
+<br />
+
+### Put Payoff
+
+* `strike` must be > 0
+* `bound` must be 0 for vanilla puts or < `strike` for floored puts
+
+```
+if (bound == 0 || (bound > 0 && spot > spot > bound)) {
+  putPayoff = [(strike - spot) / (10^rateDecimals)] x [tokens / (10^optinoDecimals)] x (10^decimals1)
+} else {
+  putPayoff = [(strike - bound) / (10^rateDecimals)] x [tokens / (10^optinoDecimals)] x (10^decimals1)
 }
 ```

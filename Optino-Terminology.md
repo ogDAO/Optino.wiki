@@ -10,6 +10,12 @@ Following are some of the terms use in this Optino project.
   <dt>capped call</dt>
   <dd>A call option with a limit to the maximum possible profit to the holder</dd>
 
+  <dt>collateralToken</dt>
+  <dd>The token used as the collateral and payoff. This is <i>token0</i> (or <i>baseToken</i>) for call options, and is <i>token1</i> (or <i>quoteToken</i>) for put options</dd>
+
+  <dt>collateralTokens</dt>
+  <dd>The number of <i>collateralToken</i> tokens</dd>
+
   <dt>floored put</dt>
   <dd>A put option with a limit to the maximum possible profit to the holder</dd>
 

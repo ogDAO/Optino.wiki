@@ -1,32 +1,35 @@
-# Optino Formulae
-WIP
-
-Complication of using 256 bit unsigned integer mathematics
+Formulae for the calculation of the payoff and collateral
 
 <br />
 
-<hr />
+---
 
-### Option Payoff Formulae
+## Option Payoff Formulae
 
-#### Vanilla Call
+### Vanilla Call
 
 ```
 callPayoff = max(spot - strike, 0)
 ```
 
-#### Capped Call
+<br />
+
+### Capped Call
 
 ```
 cappedCallPayoff = max(min(spot, cap) - strike, 0)
                  = max(spot - strike, 0) - max(spot - cap, 0)
 ```
 
+<br />
+
 ### Vanilla Floored Put
 
 ```
 putPayoff = max(strike - spot, 0)
 ```
+
+<br />
 
 ### Floored Put
 
@@ -37,7 +40,9 @@ flooredPutPayoff = max(strike - max(spot, floor), 0)
 
 <br />
 
-### Solidity Implementation
+<hr />
+
+## Solidity Implementation
 
 * Using 256 bit unsigned integers
 * Divisions are performed last to reduce loss of precision
@@ -47,6 +52,7 @@ flooredPutPayoff = max(strike - max(spot, floor), 0)
 * Optino token holders execute `settle()` after expiry to receive the calculated `payoff` in proportion to the token holdings
 * Cover token holders execute `settle()` after expiry to receive the calculated `(collateral - payoff)` in proportion to the token holdings
 
+From [https://github.com/bokkypoobah/Optino/blob/master/contracts/OptinoFactory.sol](https://github.com/bokkypoobah/Optino/blob/master/contracts/OptinoFactory.sol):
 
 ```
 contract OptinoV1 {
@@ -106,39 +112,63 @@ contract OptinoV1 {
 }
 ```
 
+<br />
 
-### Vanilla Call Optino Payoff Formula
+<hr />
 
-```javascript
-payoffInQuoteToken = max(0, spot - strike)
-payoffInBaseToken = payoffInQuoteToken / (spot / 10^rateDecimals)
+## Algorithms
+
+Decimal places used:
+
+* `optinoDecimals` - for Optino and Cover tokens
+* `decimals0` - for token0 (or baseToken), e.g. WETH in WETH/USDx
+* `decimals1` - for token1 (or quoteToken), e.g. USDx in WETH/USDx
+* `rateDecimals` for the rate feed
+
+### Call Collateral
+
+* `strike` must be > 0
+* `bound` must be 0 for vanilla calls or > `strike` for capped calls
+* Collateral is in the token0 (baseToken)
+
+```
+if (bound <= strike) {
+  callCollateral = [tokens / (10^optinoDecimals)] x (10^decimals0)
+} else {
+  callCollateral = [(bound - strike) / bound] x [tokens / (10^optinoDecimals)] x (10^decimals0)
+}
 ```
 
 <br />
 
-### Vanilla Call Optino Collateral Payoff Formula
+### Put Collateral
 
-```javascript
-payoffInQuoteToken = spot - max(0, spot - strike)
-payoffInBaseToken = payoffInQuoteToken / (spot / 10^rateDecimals)
+* `strike` must be > 0
+* `bound` must be 0 for vanilla puts or < `strike` for floored puts
+* Collateral is in the token1 (quoteToken)
+
+```
+if (bound <= strike) {
+  callCollateral = [tokens / (10^optinoDecimals)] x (10^decimals0)
+} else {
+  putCollateral = [(strike - bound) / (10^rateDecimals)] x [tokens / (10^optinoDecimals)] x (10^decimals1)
+}
 ```
 
 <br />
 
-### Vanilla Put Optino Payoff Formula
+### Call Payoff
 
-```javascript
-payoffInQuoteToken = max(0, strike - spot)
-payoffInBaseToken = payoffInQuoteToken / (spot / 10^rateDecimals)
+* `strike` must be > 0
+* `bound` must be 0 for vanilla calls or > `strike` for capped calls
+
 ```
-
-<br />
-
-### Vanilla Put Optino Collateral Payoff Formula
-
-```javascript
-payoffInQuoteToken = strike - max(0, strike - spot)
-payoffInBaseToken = payoffInQuoteToken / (spot / 10^rateDecimals)
+callPayoff = 0
+if (spot > 0 && spot > strike) {
+  if (bound > strike && spot > bound) {
+    callPayoff = [(bound - strike) / spot] x [tokens / (10^optinoDecimals)] x (10^decimals0)
+  } else {
+    callPayoff = [(spot - strike) / spot] x [tokens / (10^optinoDecimals)] x (10^decimals0)
+  }
+}
 ```
-
-<br />

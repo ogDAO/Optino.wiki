@@ -12,10 +12,11 @@ Formulae for the calculation of the payoff and collateral
   * [Vanilla Put Payoff](#vanilla-put-payoff)
   * [Floored Put Payoff](#floored-put-payoff)
 * [Algorithms](#algorithms)
-  * [Call Collateral](#call-collateral)
-  * [Put Collateral](#put-collateral)
+  * [Decimal Places](#decimal-places)
   * [Call Payoff](#call-payoff)
+  * [Call Collateral](#call-collateral)
   * [Put Payoff](#put-payoff)
+  * [Put Collateral](#put-collateral)
 * [Solidity Implementation](#solidity-implementation)
 
 <br />
@@ -62,45 +63,12 @@ flooredPutPayoff = max(strike - max(spot, floor), 0)
 
 ## Algorithms
 
-
-### Decimal places
+### Decimal Places
 
 * `optinoDecimals` - for Optino and Cover tokens, set to 18
 * `decimals0` for token0 (or baseToken), e.g. 18 decimals for WETH in WETH/USDx
 * `decimals1` for token1 (or quoteToken), e.g. 6 decimals for USDx in WETH/USDx
 * `rateDecimals` for the rate feed. e.g. 18 for MakerDAO's feeds
-
-<br />
-
-### Call Collateral
-
-* `strike` must be > 0
-* `bound` must be 0 for vanilla calls or > `strike` for capped calls
-* Collateral is in the token0 (baseToken)
-
-```
-if (bound <= strike) {
-  callCollateral = [tokens / (10^optinoDecimals)] x (10^decimals0)
-} else {
-  callCollateral = [(bound - strike) / bound] x [tokens / (10^optinoDecimals)] x (10^decimals0)
-}
-```
-
-<br />
-
-### Put Collateral
-
-* `strike` must be > 0
-* `bound` must be 0 for vanilla puts or < `strike` for floored puts
-* Collateral is in the token1 (quoteToken)
-
-```
-if (bound <= strike) {
-  callCollateral = [tokens / (10^optinoDecimals)] x (10^decimals0)
-} else {
-  putCollateral = [(strike - bound) / (10^rateDecimals)] x [tokens / (10^optinoDecimals)] x (10^decimals1)
-}
-```
 
 <br />
 
@@ -122,17 +90,45 @@ if (spot > 0 && spot > strike) {
 
 <br />
 
+### Call Collateral
+
+* `strike` must be > 0
+* `bound` must be 0 for vanilla calls or > `strike` for capped calls
+* Collateral is in the *token0* (or *baseToken*)
+
+```
+if (bound <= strike) {
+  callCollateral = [tokens / (10^optinoDecimals)] x (10^decimals0)
+} else {
+  callCollateral = [(bound - strike) / bound] x [tokens / (10^optinoDecimals)] x (10^decimals0)
+}
+```
+
+<br />
+
 ### Put Payoff
 
 * `strike` must be > 0
 * `bound` must be 0 for vanilla puts or < `strike` for floored puts
 
 ```
-if (bound == 0 || (bound > 0 && spot > spot > bound)) {
+if (bound == 0 || (bound > 0 && spot >= bound)) {
   putPayoff = [(strike - spot) / (10^rateDecimals)] x [tokens / (10^optinoDecimals)] x (10^decimals1)
 } else {
   putPayoff = [(strike - bound) / (10^rateDecimals)] x [tokens / (10^optinoDecimals)] x (10^decimals1)
 }
+```
+
+<br />
+
+### Put Collateral
+
+* `strike` must be > 0
+* `bound` must be 0 for vanilla puts or < `strike` for floored puts
+* Collateral is in the *token1* (or *quoteToken*)
+
+```
+putCollateral = [(strike - bound) / (10^rateDecimals)] x [tokens / (10^optinoDecimals)] x (10^decimals1)
 ```
 
 <br />

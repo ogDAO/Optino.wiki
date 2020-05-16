@@ -23,7 +23,7 @@ Following are some of the terms use in this Optino project.
   <dd>An ERC20/ERC20 token pair (<i>token0</i>/<i>token1</i>, or <i>baseToken</i>/<i>quoteToken</i>). e.g. WETH/USDx</dd>
 
   <dt>quoteToken</dt>
-  <dd>See **token1**</dd>
+  <dd>See <i>token1</i></dd>
 
   <dt>token0</dt>
   <dd>Also known as the <i>baseToken<i>, e.g. WETH in WETH/USDx</dd>

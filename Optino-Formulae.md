@@ -27,7 +27,7 @@ Formulae for the calculation of the payoff and collateral
 ### Vanilla Call Payoff
 
 ```
-callPayoff = max(spot - strike, 0)
+vanillaCallPayoff = max(spot - strike, 0)
 ```
 
 <br />
@@ -44,7 +44,7 @@ cappedCallPayoff = max(min(spot, cap) - strike, 0)
 ### Vanilla Put Payoff
 
 ```
-putPayoff = max(strike - spot, 0)
+vanillaPutPayoff = max(strike - spot, 0)
 ```
 
 <br />

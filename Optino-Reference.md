@@ -2,14 +2,18 @@
 
 WIP
 
-* baseToken Also known as token0
-* quoteToken Also known as token1
 
+List out OptinoFactory functions
+- Admin
+- Read
+- Write
 
-<dl>
-  <dt>First Term</dt>
-  <dd>This is the definition of the first term.</dd>
-  <dt>Second Term</dt>
-  <dd>This is one definition of the second term. </dd>
-  <dd>This is another definition of the second term.</dd>
-</dl>
+List out OptinoToken (CoverToken = OptinoToken with isCover true) functions
+- Admim
+- ERC20
+- Read
+- Write
+
+PriceFeed formats
+
+Unsigned integer mathematics

@@ -1,6 +1,93 @@
 # Optino Formulae
 WIP
 
+Complication of using 256 bit unsigned integer mathematics
+
+<br />
+
+<hr />
+
+### Vanilla And Capped Call
+
+```
+callPayoff = max(spot - strike, 0)
+cappedCallPayoff = max(min(spot, cap) - strike, 0)
+cappedCallPayoff = max(spot - strike, 0) - max(spot - cap, 0)
+```
+
+<br />
+
+### Vanilla And Floored Put
+
+```
+putPayoff = max(strike - spot, 0)
+flooredPutPayoff = max(strike - max(spot, floor), 0)
+flooredPutPayoff = max(strike - spot, 0) - max(floor - spot, 0)
+```
+
+
+<br />
+
+### Solidity Formulae
+
+```
+contract OptinoV1 {
+    using SafeMath for uint;
+
+    function shiftRightThenLeft(uint amount, uint8 right, uint8 left) internal pure returns (uint _result) {
+        if (right == left) {
+            return amount;
+        } else if (right > left) {
+            return amount.mul(10 ** uint(right - left));
+        } else {
+            return amount.div(10 ** uint(left - right));
+        }
+    }
+    function computeCollateral(uint[5] memory _seriesData, uint tokens, uint8[4] memory decimalsData) internal pure returns (uint _collateral) {
+        (uint callPut, uint strike, uint bound) = (_seriesData[uint(OptinoFactory.SeriesDataFields.CallPut)], _seriesData[uint(OptinoFactory.SeriesDataFields.Strike)], _seriesData[uint(OptinoFactory.SeriesDataFields.Bound)]);
+        (uint8 decimals, uint8 baseDecimals, uint8 quoteDecimals, uint8 rateDecimals) = (decimalsData[0], decimalsData[1], decimalsData[2], decimalsData[3]);
+        require(strike > 0, "strike must be > 0");
+        if (callPut == 0) {
+            require(bound == 0 || bound > strike, "Call bound must = 0 or > strike");
+            if (bound <= strike) {
+                return shiftRightThenLeft(tokens, baseDecimals, decimals);
+            } else {
+                return shiftRightThenLeft(bound.sub(strike).mul(tokens).div(bound), baseDecimals, decimals);
+            }
+        } else {
+            require(bound < strike, "Put bound must = 0 or < strike");
+            return shiftRightThenLeft(strike.sub(bound).mul(tokens), quoteDecimals, decimals).div(10 ** uint(rateDecimals));
+        }
+    }
+    function computePayoff(uint[5] memory _seriesData, uint spot, uint tokens, uint8[4] memory decimalsData) internal pure returns (uint _payoff) {
+        (uint callPut, uint strike, uint bound) = (_seriesData[uint(OptinoFactory.SeriesDataFields.CallPut)], _seriesData[uint(OptinoFactory.SeriesDataFields.Strike)], _seriesData[uint(OptinoFactory.SeriesDataFields.Bound)]);
+        return _computePayoff(callPut, strike, bound, spot, tokens, decimalsData);
+    }
+    function _computePayoff(uint callPut, uint strike, uint bound, uint spot, uint tokens, uint8[4] memory decimalsData) internal pure returns (uint _payoff) {
+        (uint8 decimals, uint8 baseDecimals, uint8 quoteDecimals, uint8 rateDecimals) = (decimalsData[0], decimalsData[1], decimalsData[2], decimalsData[3]);
+        if (callPut == 0) {
+            require(bound == 0 || bound > strike, "Call bound must = 0 or > strike");
+            if (spot > 0 && spot > strike) {
+                if (bound > strike && spot > bound) {
+                    return shiftRightThenLeft(bound.sub(strike).mul(tokens), baseDecimals, decimals).div(spot);
+                } else {
+                    return shiftRightThenLeft(spot.sub(strike).mul(tokens), baseDecimals, decimals).div(spot);
+                }
+            }
+        } else {
+            require(bound < strike, "Put bound must = 0 or < strike");
+            if (spot < strike) {
+                 if (bound == 0 || (bound > 0 && spot >= bound)) {
+                     return shiftRightThenLeft(strike.sub(spot).mul(tokens), quoteDecimals, decimals + rateDecimals);
+                 } else {
+                     return shiftRightThenLeft(strike.sub(bound).mul(tokens), quoteDecimals, decimals + rateDecimals);
+                 }
+            }
+        }
+    }
+}
+```
+
 
 ### Vanilla Call Optino Payoff Formula
 

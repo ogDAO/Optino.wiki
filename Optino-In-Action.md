@@ -1,5 +1,3 @@
-WIP
-
 Following are the test results that demonstrate the functionality of the Optino Ethereum smart contracts.
 
 <br />

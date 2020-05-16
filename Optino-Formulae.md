@@ -37,7 +37,16 @@ flooredPutPayoff = max(strike - max(spot, floor), 0)
 
 <br />
 
-### Solidity Formulae
+### Solidity Implementation
+
+* Using 256 bit unsigned integers
+* Divisions are performed last to reduce loss of precision
+* `computeCollateral(...)` calculates the `collateral` as the maximum payoff
+* `computePayoff(...)` calculates the `payoff` depending on the spot price, after expiry
+* Optino and Cover tokens can `close(...)` off against each other to release calculated `collateral` in proportion to the tokens closed/netted
+* Optino token holders execute `settle()` after expiry to receive the calculated `payoff` in proportion to the token holdings
+* Cover token holders execute `settle()` after expiry to receive the calculated `(collateral - payoff)` in proportion to the token holdings
+
 
 ```
 contract OptinoV1 {

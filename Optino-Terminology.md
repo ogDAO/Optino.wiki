@@ -2,7 +2,7 @@ Following are some of the terms use in this Optino project.
 
 <dl>
   <dt>baseToken</dt>
-  <dd>See **token0**</dd>
+  <dd>See <i>token0</i></dd>
 
   <dt>bound</dt>
   <dd>The cap for a <i>capped call</i> option, or the floor for a <i>floored put</i> option</dd>
@@ -14,7 +14,7 @@ Following are some of the terms use in this Optino project.
   <dd>A put option with a limit to the maximum possible profit to the holder</dd>
 
   <dt>pair</dt>
-  <dd>An ERC20/ERC20 token pair, e.g. WETH/USDx</dd>
+  <dd>An ERC20/ERC20 token pair (<i>token0</i>/<i>token1</i>, or <i>baseToken</i>/<i>quoteToken</i>). e.g. WETH/USDx</dd>
 
   <dt>quoteToken</dt>
   <dd>See **token1**</dd>

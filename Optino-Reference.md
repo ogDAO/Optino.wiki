@@ -1,1 +1,14 @@
 # Optino Reference
+
+WIP
+
+* baseToken Also known as token0
+* quoteToken Also known as token1
+
+
+First Term
+: This is the definition of the first term.
+
+Second Term
+: This is one definition of the second term.
+: This is another definition of the second term.
